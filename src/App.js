@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import Dashboard from "./components/pages/Dashboard";
 
 function App() {
+  const [screen, setScreen] = useState("login");
+  const [loggedUser, setLoggedUser] = useState(null);
+
+  if (screen === "dashboard") {
+    return <Dashboard user={loggedUser} />;
+  }
+
+  if (screen === "register") {
+    return (
+      <Register
+        onSwitchToLogin={() => setScreen("login")}
+      />
+    );
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Login
+      onSwitchToRegister={() => setScreen("register")}
+      onLoginSuccess={(userData) => {
+        setLoggedUser(userData);
+        setScreen("dashboard");
+      }}
+    />
   );
 }
 
